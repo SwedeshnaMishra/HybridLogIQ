@@ -1,1 +1,1 @@
-# HybridLogIQ
+# HybridLogIQ: Intelligent Hybrid Log Classification Framework
