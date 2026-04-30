@@ -121,7 +121,7 @@ Log-Classification-System/
 
 ---
 
-#3 🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 - Backend: FastAPI  
 - ML: scikit-learn  
