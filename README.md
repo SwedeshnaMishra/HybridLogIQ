@@ -17,21 +17,24 @@ Modern applications generate massive volumes of logs that are difficult to analy
 
 ## 🏗️ Architecture
 
+> ⚡ This hybrid pipeline ensures optimal trade-off between speed (Regex), accuracy (ML), and flexibility (LLM).
+
 ```mermaid
 flowchart TD
     A[API Layer - FastAPI] --> B[Incoming Log]
     B --> C[Regex Engine]
 
-    C -->|Regex Match| F[Final Output - Label + Method + Confidence]
-    C -->|No Regex Match| D[ML Model - Sentence Transformer + LR]
+    C -->|Regex Match| F1[Final Output]
+    C -->|No Regex Match| D[ML Model\nSentence Transformer + LR]
 
-    D -->|Confidence >= 0.75| F
-    D -->|Confidence < 0.75| E[LLM Classifier]
+    D -->|Confidence >=\n0.75| F1
+    D -->|Confidence <\n0.75| E[LLM Classifier]
 
-    E --> F
+    E --> F1
+
+    F1 --> F2[Label + Method + Confidence]
+
 ```
-> ⚡ This hybrid pipeline ensures optimal trade-off between speed (Regex), accuracy (ML), and flexibility (LLM).
-
 ---
 
 ## ⚙️ Classification Strategy
